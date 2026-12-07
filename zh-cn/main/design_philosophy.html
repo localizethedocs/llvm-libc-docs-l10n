@@ -1,0 +1,677 @@
+<!doctype html>
+<html class="no-js" lang="zh-CN" data-content_root="./">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="索引" href="genindex.html"><link rel="search" title="搜索" href="search.html"><link rel="next" title="ABI and Public Header Policy" href="abi_policy.html"><link rel="prev" title="Contributing to the libc Project" href="contributing.html">
+        <link rel="canonical" href="https://projects.localizethedocs.org/llvm-libc-docs-l10n/design_philosophy.html">
+
+    <link rel="shortcut icon" href="_static/llvm_libc_logo.svg"><!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
+        <title>Design Philosophy - The LLVM C Library</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=69ba022a" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="_static/llvm-sphinx/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="_static/status.css?v=fa6944db" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f0f0f0;
+  --color-code-foreground: black;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style>
+<script type="text/javascript" src="ltd-provenance.js"></script>
+<script type="text/javascript" src="ltd-current.js"></script>
+<script type="text/javascript" src="../../ltd-config.js"></script>
+<script type="text/javascript" src="../../ltd-flyout.js"></script>
+</head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="index.html"><div class="brand">The LLVM C Library</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
+  
+  <span class="sidebar-brand-text">The LLVM C Library</span>
+  
+</a><form class="sidebar-search-container" method="get" action="search.html" role="search">
+  <input class="sidebar-search" placeholder="搜索" name="q" aria-label="搜索">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Using LLVM-libc</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="build_concepts.html">Build Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="overlay_mode.html">Overlay Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="full_host_build.html">Full Host Build</a></li>
+<li class="toctree-l1"><a class="reference internal" href="full_cross_build.html">Full Cross Build</a></li>
+<li class="toctree-l1"><a class="reference internal" href="complete_runtimes_build.html">Complete Runtimes Build for Linux</a></li>
+<li class="toctree-l1"><a class="reference internal" href="configure.html">Configure Options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hand_in_hand.html">Hand-in-Hand</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Platforms</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="gpu/index.html">libc for GPUs</a><input aria-label="Toggle navigation of libc for GPUs" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="gpu/building.html">Building libs for GPUs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gpu/using.html">Using libc for GPUs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gpu/support.html">Supported Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gpu/rpc.html">Remote Procedure Calls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gpu/testing.html">Testing the GPU C library</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gpu/motivation.html">Motivation and Limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="uefi/index.html">libc for UEFI</a><input aria-label="Toggle navigation of libc for UEFI" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="uefi/building.html">Building libc for UEFI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="uefi/using.html">Using libc for UEFI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="uefi/support.html">Supported Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="uefi/testing.html">Testing the UEFI C library</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Implementation Status</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="headers/index.html">Headers</a><input aria-label="Toggle navigation of Headers" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="headers/aio.html">aio.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/arpa/inet.html">arpa/inet.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/assert.html">assert.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/byteswap.html">byteswap.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/complex.html">complex.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/cpio.html">cpio.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/ctype.html">ctype.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/dirent.html">dirent.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/dlfcn.html">dlfcn.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/endian.html">endian.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/errno.html">errno.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/fcntl.html">fcntl.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/fenv.html">fenv.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/float.html">float.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/fmtmsg.html">fmtmsg.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/fnmatch.html">fnmatch.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/ftw.html">ftw.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/glob.html">glob.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/grp.html">grp.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/iconv.html">iconv.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/inttypes.html">inttypes.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/langinfo.html">langinfo.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/libgen.html">libgen.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/limits.html">limits.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/locale.html">locale.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/math.html">math.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/monetary.html">monetary.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/mqueue.html">mqueue.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/ndbm.html">ndbm.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/net/if.html">net/if.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/netdb.html">netdb.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/netinet/in.html">netinet/in.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/netinet/tcp.html">netinet/tcp.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/nl_types.html">nl_types.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/poll.html">poll.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/pthread.html">pthread.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/pwd.html">pwd.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/regex.html">regex.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/sched.html">sched.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/search.html">search.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/semaphore.html">semaphore.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/setjmp.html">setjmp.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/signal.html">signal.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/spawn.html">spawn.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/stdbit.html">stdbit.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/stdckdint.html">stdckdint.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/stdfix.html">stdfix.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/stdint.html">stdint.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/stdio.html">stdio.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/stdlib.html">stdlib.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/string.html">string.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/strings.html">strings.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/sys/ipc.html">sys/ipc.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/sys/mman.html">sys/mman.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/sys/msg.html">sys/msg.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/sys/resource.html">sys/resource.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/sys/select.html">sys/select.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/sys/sem.html">sys/sem.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/sys/shm.html">sys/shm.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/sys/socket.html">sys/socket.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/sys/stat.html">sys/stat.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/sys/statvfs.html">sys/statvfs.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/sys/time.html">sys/time.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/sys/times.html">sys/times.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/sys/types.html">sys/types.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/sys/uio.html">sys/uio.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/sys/un.html">sys/un.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/sys/utsname.html">sys/utsname.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/sys/wait.html">sys/wait.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/syslog.html">syslog.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/tar.html">tar.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/termios.html">termios.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/threads.html">threads.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/time.html">time.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/uchar.html">uchar.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/ulimit.html">ulimit.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/unistd.html">unistd.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/utime.html">utime.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/utmpx.html">utmpx.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/wchar.html">wchar.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/wctype.html">wctype.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="headers/wordexp.html">wordexp.h</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="arch_support.html">Architecture Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="platform_support.html">Platform Support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="compiler_support.html">Compiler Support</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="contributing.html">Contributing to the libc Project</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Design Philosophy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="abi_policy.html">ABI and Public Header Policy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="roadmap.html">Roadmap and Known Issues</a></li>
+<li class="toctree-l1"><a class="reference internal" href="build_and_test.html">Building and Testing the libc</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="dev/index.html">Developer Guides</a><input aria-label="Toggle navigation of Developer Guides" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="dev/building_docs.html">Building the Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev/code_style.html">The libc code style</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev/code_organization.html">Where Code Goes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev/implementation_guidelines.html">Implementation Guidelines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev/patterns_to_avoid.html">Common Mistakes and Legacy Patterns</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev/testing_guide.html">Testing Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev/source_tree_layout.html">LLVM-libc Source Tree Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev/entrypoints.html">Entrypoints in LLVM libc</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev/implementing_a_function.html">Implementing a New Function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev/errno.html"><code class="docutils literal notranslate"><span class="pre">errno</span></code> and <code class="docutils literal notranslate"><span class="pre">libc_errno</span></code> in LLVM-libc</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev/config_options.html">Adding new libc configure options</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev/date_and_time.html">Date and Time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev/fuzzing.html">Fuzzing for LLVM-libc functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev/fuzzing.html#types-of-fuzz-tests">Types of fuzz tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev/header_generation.html">Generating Public and Internal headers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev/implementation_standard.html">Convention for implementing entrypoints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev/undefined_behavior.html">Defining Undefined Behavior</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev/printf_behavior.html">Printf Behavior Under All Conditions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev/builtin_compatibility.html">GCC Compatibility of Builtins</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev/syscall_wrapper_refactor.html">Syscall Wrappers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev/modular_format.html">Modular format strings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev/code_coverage.html">Code Coverage</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="math/index.html">Math Functions</a><input aria-label="Toggle navigation of Math Functions" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="math/log.html">Log/Log10/Log2 Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="math/stdfix.html">Fixed-Point Arithmetic</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="porting.html">Bringup on a New OS or Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Maintainers.html">LLVM-libc Maintainers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Maintainers.html#inactive-maintainers">Inactive Maintainers</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Links</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="talks.html">Talks</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://github.com/llvm/llvm-project/tree/main/libc">Source Code</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://github.com/llvm/llvm-project/labels/libc">Bug Reports</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://discourse.llvm.org/c/runtimes/libc">Discourse</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://discord.gg/xS7Z362">Join the Discord</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://discord.com/channels/636084430946959380/636732994891284500">Discord Channel</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://lab.llvm.org/buildbot/#/builders?tags=libc">Buildbot</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="https://github.com/llvm/llvm-project/blob/main/libc/docs/design_philosophy.md?plain=true" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div><div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/llvm/llvm-project/edit/main/libc/docs/design_philosophy.md" rel="edit" title="Edit this page">
+    <svg><use href="#svg-pencil"></use></svg>
+    <span class="visually-hidden">Edit this page</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="design-philosophy">
+<span id="id1"></span><h1>Design Philosophy<a class="headerlink" href="#design-philosophy" title="链接到此标题。">¶</a></h1>
+<p>This page describes what LLVM-libc is for, who it serves, and what it
+deliberately does not try to be. Most of the rules elsewhere in the developer
+documentation follow from the decisions recorded here. Read this page before
+starting a change whose goal is &quot;make program X work with LLVM-libc&quot;, because
+the easiest way to reach that goal is often the wrong one for the project.</p>
+<section id="an-application-libc">
+<h2>An application libc<a class="headerlink" href="#an-application-libc" title="链接到此标题。">¶</a></h2>
+<p>Most C libraries are <em>system</em> libcs. One shared copy is installed on a machine,
+every program on that machine uses it, and so its ABI and observable behavior
+are very hard to change. LLVM-libc is designed as an <em>application</em> libc: it is
+built for a specific program and linked into it.</p>
+<p>This has consequences throughout the project:</p>
+<ul class="simple">
+<li><p><strong>Static linking is the primary use case.</strong> Dynamic loading is under
+development because features such as <code class="docutils literal notranslate"><span class="pre">dlopen</span></code> need it, but it is not the
+primary use case and should not drive design decisions.</p></li>
+<li><p><strong>There is no stable ABI.</strong> The library and the program are built together,
+so type layouts and internal symbols are free to change. See
+<a class="reference internal" href="abi_policy.html#abi-policy"><span class="std std-ref">ABI and Public Header Policy</span></a>.</p></li>
+<li><p><strong>The library is configured for its user.</strong> Each target selects its own set
+of entrypoints, configuration options, and generated headers, instead of the
+library shipping one build that tries to suit everyone.</p></li>
+<li><p><strong>Users track <code class="docutils literal notranslate"><span class="pre">main</span></code>.</strong> There is no separate release stream for LLVM-libc
+today. This is likely to change when the library is shipped more widely.</p></li>
+</ul>
+<p>Writing a new libc is an opportunity to design an API and ABI for modern
+systems. Preserving the freedom to do that is worth more to the project than
+making any one program work sooner.</p>
+</section>
+<section id="who-we-build-for">
+<h2>Who we build for<a class="headerlink" href="#who-we-build-for" title="链接到此标题。">¶</a></h2>
+<p>LLVM-libc has several kinds of users: statically linked programs on Linux
+servers, baremetal embedded systems, GPUs, other LLVM projects that use its
+internals through <a class="reference internal" href="hand_in_hand.html#hand-in-hand"><span class="std std-ref">Hand-in-Hand</span></a>, and general open-source
+software. Their needs differ. In general, baremetal users prioritize binary
+size, for example, while server users prioritize latency and throughput.</p>
+<p>The first choice is always a design that serves every user. When that is not
+possible, a feature added for one group of users must not impose a cost on
+the others that they cannot configure away.</p>
+<p>The longer-term milestones for general software support are building web
+browsers (Chromium and Firefox) and the generic Linux utilities needed for a
+complete Linux system built with LLVM and no GNU components.</p>
+</section>
+<section id="non-goals">
+<h2>Non-goals<a class="headerlink" href="#non-goals" title="链接到此标题。">¶</a></h2>
+<ul class="simple">
+<li><p><strong>Compatibility with glibc, or any other libc, as a goal in itself.</strong>
+LLVM-libc implements the C and POSIX standards. It does not pretend to be
+another implementation. See <a class="reference internal" href="#making-existing-software-work"><span class="std std-ref">Making existing software work</span></a> for what
+this means in practice.</p></li>
+<li><p><strong>Bug-for-bug compatibility.</strong> Where a standard defines the behavior,
+LLVM-libc follows the standard even if a widely used libc does not. See
+<a class="reference internal" href="dev/undefined_behavior.html#undefined-behavior"><span class="std std-ref">Defining Undefined Behavior</span></a>.</p></li>
+<li><p><strong>&quot;POSIX everywhere&quot;.</strong> On platforms that are not POSIX systems, the API
+should be shaped for the target and not be an emulation of Linux.</p></li>
+</ul>
+<p>A feature that is missing today is not necessarily a non-goal. Dynamic
+loading, a time zone database, and thread cancellation, for example, are
+planned or in progress. <a class="reference internal" href="roadmap.html#roadmap"><span class="std std-ref">Roadmap and Known Issues</span></a> lists the planned features and their
+status.</p>
+</section>
+<section id="text-encodings-and-locales">
+<h2>Text, encodings, and locales<a class="headerlink" href="#text-encodings-and-locales" title="链接到此标题。">¶</a></h2>
+<p>The locale design in the C standard conflates two different kinds of text:
+text exchanged with other programs (file formats, protocols, command lines) and
+text shown to or read from a person. Modern software needs to treat these
+differently, and a process-wide locale that silently changes the behavior of
+<code class="docutils literal notranslate"><span class="pre">printf</span></code> or <code class="docutils literal notranslate"><span class="pre">strtod</span></code> makes the first kind unreliable.</p>
+<p>LLVM-libc's direction is:</p>
+<ul class="simple">
+<li><p><strong>Functions without an explicit locale argument ignore locales.</strong> They
+assume their input or output is exchanged with another program.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">char</span></code> holds the platform's native encoding.</strong> That is usually ASCII
+compatible, but it may be EBCDIC: libc++ supports IBM targets, and LLVM-libc
+supports libc++. Code must not assume ASCII values or that letters are
+contiguous.</p></li>
+<li><p><strong>Multibyte strings are UTF-8.</strong></p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">wchar_t</span></code> strings are UTF-32 or UTF-16</strong>, depending on the target. UTF-16
+support is in progress.</p></li>
+<li><p><strong>Encoding assumptions are centralized.</strong> They live in
+<code class="docutils literal notranslate"><span class="pre">src/__support/ctype_utils.h</span></code>, <code class="docutils literal notranslate"><span class="pre">src/__support/wctype_utils.h</span></code>, and the
+converters in <code class="docutils literal notranslate"><span class="pre">src/__support/wchar/</span></code>. All code uses those helpers instead of
+doing arithmetic on characters, including greater/less than comparisons.</p></li>
+<li><p><strong>Text for people goes through explicit-locale functions.</strong> The intent is to
+provide the <code class="docutils literal notranslate"><span class="pre">_l</span></code> variants of the relevant functions, so that a caller who is
+formatting text for display passes a locale explicitly.</p></li>
+</ul>
+<p>Today only the &quot;C&quot; locale is implemented. A function that depends on a locale
+implements the &quot;C&quot; locale behavior and does not claim to do more.</p>
+</section>
+<section id="making-existing-software-work">
+<span id="id2"></span><h2>Making existing software work<a class="headerlink" href="#making-existing-software-work" title="链接到此标题。">¶</a></h2>
+<p>Building real programs against LLVM-libc is how missing pieces are found, and
+those reports are welcome. What matters is how each gap is closed. In order of
+preference:</p>
+<ol class="arabic simple">
+<li><p><strong>Fix LLVM-libc where it deviates from a standard.</strong> A wrong return value
+or a missing error condition is simply a bug.</p></li>
+<li><p><strong>Implement the missing standard function, macro, type, or header.</strong></p></li>
+<li><p><strong>Add transitive includes in public headers that POSIX requires</strong> when a
+real program relies on them.</p></li>
+<li><p><strong>Add a transitive include described by a standard</strong> when a real program relies
+on it. When a standard says that a header &quot;may make visible&quot; the symbols of
+another header, including that header is acceptable. The permission alone
+is not a reason to add the include. <code class="docutils literal notranslate"><span class="pre">&lt;arpa/inet.h&gt;</span></code> includes
+<code class="docutils literal notranslate"><span class="pre">&lt;netinet/in.h&gt;</span></code> on this basis.</p></li>
+<li><p><strong>Add a widely used extension</strong> (GNU, BSD, or Linux specific) when a real
+program needs it. See <a class="reference internal" href="#extensions-and-stubs"><span class="std std-ref">Extensions, stubs, and experimental entrypoints</span></a>.</p></li>
+<li><p><strong>Accommodate a non-standard assumption</strong> only when doing so is cheap and
+does not limit future changes to LLVM-libc. Declaring <code class="docutils literal notranslate"><span class="pre">alloca</span></code> from
+<code class="docutils literal notranslate"><span class="pre">&lt;stdlib.h&gt;</span></code> is an example of an acceptable accommodation. A transitive
+include that no standard requires or permits belongs here, not under steps
+3 and 4. Matching the way another libc happens to lay out its headers is
+not a sufficient reason by itself, so expect such a change to need
+justification.</p></li>
+<li><p><strong>Change the program, or how it is configured,</strong> when it depends on the
+internals of another libc or on behavior no standard promises.</p></li>
+</ol>
+<p>The following are never acceptable ways to make a program work:</p>
+<ul class="simple">
+<li><p>Changing the layout or kind of a public type solely to match another libc. For
+example, <code class="docutils literal notranslate"><span class="pre">pthread_t</span></code> is a structure in LLVM-libc. POSIX allows that, and code
+that treats <code class="docutils literal notranslate"><span class="pre">pthread_t</span></code> as an integer or a pointer is not portable. Making it
+a scalar would remove the freedom to change it later.</p></li>
+<li><p>Changing observable behavior to match another libc's deviation from a
+standard.</p></li>
+<li><p>Adding another libc's private symbols so that objects compiled against its
+headers link. The one narrow exception is described in <a class="reference internal" href="abi_policy.html#abi-policy"><span class="std std-ref">ABI and Public Header Policy</span></a>.</p></li>
+</ul>
+<p>If a task can only be completed by doing one of these, stop and raise it with
+the maintainers instead.</p>
+</section>
+<section id="extensions-stubs-and-experimental-entrypoints">
+<span id="extensions-and-stubs"></span><h2>Extensions, stubs, and experimental entrypoints<a class="headerlink" href="#extensions-stubs-and-experimental-entrypoints" title="链接到此标题。">¶</a></h2>
+<p>Before implementing a function that is not in a standard, ask whether anyone
+needs it. An extension needs a specific user: a named program or library that
+calls it.</p>
+<p>A function that is declared and linkable but not fully implemented goes behind
+the <code class="docutils literal notranslate"><span class="pre">LLVM_LIBC_ENABLE_EXPERIMENTAL_ENTRYPOINTS</span></code> CMake option. This applies to
+standard functions as well as extensions:</p>
+<ul class="simple">
+<li><p>A stub or partial implementation of a standard function may be added there
+when the function cannot be completed yet. For this purpose the GNU
+extensions may be treated like a standard.</p></li>
+<li><p>A stub of any other non-standard function needs a good reason.</p></li>
+<li><p>In both cases, a call that the stub cannot handle fails clearly. A stub that
+silently reports success hides the missing functionality from the people
+who would otherwise report or fix it.</p></li>
+</ul>
+<p>An entrypoint leaves the experimental list when it implements all of the
+functionality its specification requires. Some incomplete entrypoints predate
+the option and are still in the default lists; they should move.</p>
+</section>
+<section id="original-implementations-only">
+<span id="original-implementations"></span><h2>Original implementations only<a class="headerlink" href="#original-implementations-only" title="链接到此标题。">¶</a></h2>
+<p>Do not copy code from other libc implementations, and do not translate or
+port it. Rewriting another libc's C code as C++ is still taking that code.
+This is a licensing requirement, and it is also a question of style:
+LLVM-libc is written in idiomatic C++, while most other libcs are written in
+C. Code translated from C rarely fits the conventions described in the
+<a class="reference internal" href="dev/index.html#developer-guides"><span class="std std-ref">developer guides</span></a>.</p>
+<p>Standards documents, manual pages, and observing the behavior of another
+implementation as a black box are all appropriate references. Knowing how
+other implementations approach a problem is generally acceptable too, as a
+way to learn what the options are. The code you contribute must still be
+written from scratch and must not be based on theirs. This is not legal
+advice. Contributors are responsible for having the right to contribute their
+code; see LLVM's policy on
+<a class="reference external" href="https://llvm.org/docs/DeveloperPolicy.html#copyright-license-and-patents">copyright, license, and patents</a>.</p>
+<p>The same applies to code written with AI tools: it must be new code and not a
+reproduction of existing code. See the copyright section of LLVM's
+<a class="reference external" href="https://llvm.org/docs/AIToolPolicy.html">AI Tool Use Policy</a>.</p>
+<p>If you own an existing implementation of a libc function that you would like to
+contribute, that is likely fine assuming it is updated to match the LLVM-libc
+style and placed under the LLVM license. Reach out to the maintainers for more
+information.</p>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="abi_policy.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">ABI and Public Header Policy</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="contributing.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Contributing to the libc Project</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2011-2026, LLVM Project
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Design Philosophy</a><ul>
+<li><a class="reference internal" href="#an-application-libc">An application libc</a></li>
+<li><a class="reference internal" href="#who-we-build-for">Who we build for</a></li>
+<li><a class="reference internal" href="#non-goals">Non-goals</a></li>
+<li><a class="reference internal" href="#text-encodings-and-locales">Text, encodings, and locales</a></li>
+<li><a class="reference internal" href="#making-existing-software-work">Making existing software work</a></li>
+<li><a class="reference internal" href="#extensions-stubs-and-experimental-entrypoints">Extensions, stubs, and experimental entrypoints</a></li>
+<li><a class="reference internal" href="#original-implementations-only">Original implementations only</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="_static/documentation_options.js?v=7d86a446"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="_static/translations.js?v=540d3cec"></script>
+    <script src="_static/llvm-sphinx/copybutton.js"></script>
+    <script src="_static/status.js?v=fc318c64"></script>
+    </body>
+</html>
