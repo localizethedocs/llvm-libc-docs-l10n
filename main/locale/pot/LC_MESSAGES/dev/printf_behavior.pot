@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libc main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-26 15:42+0000\n"
+"POT-Creation-Date: 2026-12-07 21:54+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -276,37 +276,24 @@ msgid ""
 msgstr ""
 
 #: ../../../dev/printf_behavior.md:153
-msgid "LIBC_COPT_FLOAT_TO_STR_NO_TABLE"
-msgstr ""
-
-#: ../../../dev/printf_behavior.md:155
-msgid ""
-"When set, the float to string decimal conversion algorithm will not use "
-"either the mega table or the normal table for any conversions. Instead it "
-"will set algorithmic constants to improve performance when using calculation "
-"algorithms. If this flag is set without any calculation algorithm flag set, "
-"an error will occur."
-msgstr ""
-
-#: ../../../dev/printf_behavior.md:161
 msgid "Parsing:"
 msgstr ""
 
-#: ../../../dev/printf_behavior.md:163
+#: ../../../dev/printf_behavior.md:155
 msgid ""
 "When printf encounters an invalid conversion specification, the entire "
 "conversion specification will be passed literally to the output string. As "
 "an example, printf(\"%Z\") would display \"%Z\"."
 msgstr ""
 
-#: ../../../dev/printf_behavior.md:167
+#: ../../../dev/printf_behavior.md:159
 msgid ""
 "If an index mode conversion is requested for index \"n\" and there exists a "
 "number in `[1,n)` that does not have a conversion specified in the format "
 "string, then the conversion for index \"n\" is considered invalid."
 msgstr ""
 
-#: ../../../dev/printf_behavior.md:171
+#: ../../../dev/printf_behavior.md:163
 msgid ""
 "If a non-index mode (also referred to as sequential mode) conversion is "
 "specified after an index mode conversion, the next argument will be read but "
@@ -315,7 +302,7 @@ msgid ""
 "dangerously undefined and may change without warning."
 msgstr ""
 
-#: ../../../dev/printf_behavior.md:177
+#: ../../../dev/printf_behavior.md:169
 msgid ""
 "If a conversion specification is provided an invalid type modifier, that "
 "type modifier will be ignored, and the default type for that conversion will "
@@ -324,20 +311,20 @@ msgid ""
 "list of integer conversions is d, i, u, o, x, X, b, B, n."
 msgstr ""
 
-#: ../../../dev/printf_behavior.md:183
+#: ../../../dev/printf_behavior.md:175
 msgid ""
 "If a conversion specification ending in % has any options that consume "
 "arguments (e.g. `\"%*.*%\"`) those arguments will be consumed as normal, but "
 "their values will be ignored."
 msgstr ""
 
-#: ../../../dev/printf_behavior.md:187
+#: ../../../dev/printf_behavior.md:179
 msgid ""
 "If a conversion specification ends in a null byte ('0') then it shall be "
 "treated as an invalid conversion followed by a null byte."
 msgstr ""
 
-#: ../../../dev/printf_behavior.md:190
+#: ../../../dev/printf_behavior.md:182
 msgid ""
 "If a number passed as a field width or precision value is out of range for "
 "an int, then it will be treated as the largest value in the int range (e.g. "
@@ -345,72 +332,72 @@ msgid ""
 "\"%-2147483647.2147483647s\")."
 msgstr ""
 
-#: ../../../dev/printf_behavior.md:194
+#: ../../../dev/printf_behavior.md:186
 msgid ""
 "If the field width is set to INT_MIN by using the `'*'` form, e.g. "
 "`printf(\"%*d\", INT_MIN, 1)`, it will be treated as INT_MAX, since -INT_MIN "
 "is not representable as an int."
 msgstr ""
 
-#: ../../../dev/printf_behavior.md:198
+#: ../../../dev/printf_behavior.md:190
 msgid ""
 "If a number passed as a bit width is less than or equal to zero, the "
 "conversion is considered invalid. If the provided bit width is larger than "
 "the width of uintmax_t, it will be clamped to the width of uintmax_t."
 msgstr ""
 
-#: ../../../dev/printf_behavior.md:204
+#: ../../../dev/printf_behavior.md:196
 msgid "Conversion"
 msgstr ""
 
-#: ../../../dev/printf_behavior.md:206
+#: ../../../dev/printf_behavior.md:198
 msgid ""
 "Any conversion specification that contains a flag or option that it does not "
 "have defined behavior for will ignore that flag or option (e.g. %.5c is the "
 "same as %c)."
 msgstr ""
 
-#: ../../../dev/printf_behavior.md:210
+#: ../../../dev/printf_behavior.md:202
 msgid ""
 "If a conversion specification ends in %, then it will be treated as if it is "
 "\"%%\", ignoring all options."
 msgstr ""
 
-#: ../../../dev/printf_behavior.md:213
+#: ../../../dev/printf_behavior.md:205
 msgid ""
 "If a null pointer is passed to a %s conversion specification and null "
 "pointer checks are enabled, it will be treated as if the provided string is "
 "\"(null)\"."
 msgstr ""
 
-#: ../../../dev/printf_behavior.md:216
+#: ../../../dev/printf_behavior.md:208
 msgid ""
 "If a null pointer is passed to a %n conversion specification and null "
 "pointer checks are enabled, the conversion will fail and printf will return "
 "a negative value."
 msgstr ""
 
-#: ../../../dev/printf_behavior.md:220
+#: ../../../dev/printf_behavior.md:212
 msgid ""
 "If a null pointer is passed to a %p conversion specification, the string "
 "\"(nullptr)\" will be returned instead of an integer value."
 msgstr ""
 
-#: ../../../dev/printf_behavior.md:223
+#: ../../../dev/printf_behavior.md:215
 msgid ""
 "The %p conversion will display any non-null pointer as if it was a uintptr "
 "value passed to a \"%#tx\" conversion, with all other options remaining the "
 "same as the original conversion."
 msgstr ""
 
-#: ../../../dev/printf_behavior.md:227
+#: ../../../dev/printf_behavior.md:219
 msgid ""
 "The %p conversion will display a null pointer as if it was the string "
 "\"(nullptr)\" passed to a \"%s\" conversion, with all other options "
 "remaining the same as the original conversion."
 msgstr ""
 
-#: ../../../dev/printf_behavior.md:231
+#: ../../../dev/printf_behavior.md:223
 msgid ""
 "The %r, %R, %k, and %K fixed point number format specifiers are accepted as "
 "defined in ISO/IEC TR 18037 (the fixed point number extension). These are "
@@ -418,7 +405,7 @@ msgid ""
 "numbers and the LIBC_COPT_PRINTF_DISABLE_FIXED_POINT flag is not set."
 msgstr ""
 
-#: ../../../dev/printf_behavior.md:236
+#: ../../../dev/printf_behavior.md:228
 msgid ""
 "The %m conversion will behave as specified by POSIX for syslog: It takes no "
 "arguments, and outputs the result of strerror(errno). Additionally, to match "
@@ -434,7 +421,7 @@ msgid ""
 "done."
 msgstr ""
 
-#: ../../../dev/printf_behavior.md:248
+#: ../../../dev/printf_behavior.md:240
 msgid ""
 "If the compiler is detected as having support for `__float128`, \"Q\" is an "
 "accepted length modifier for floating point conversions (%Qa, %Qf, %Qe, "

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libc main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 21:16+0000\n"
+"POT-Creation-Date: 2026-12-07 21:54+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -374,31 +374,37 @@ msgstr ""
 
 #: ../../../configure.rst:86
 msgid ""
-"``LIBC_CONF_STRING_LENGTH_IMPL``: Selects the implementation for string-"
-"length: 'element', 'word', 'clang_vector', or 'arch_vector'."
+"``LIBC_CONF_STRCMP_IMPL``: Selects the implementation for strcmp: 'element' "
+"or 'clang_vector'."
 msgstr ""
 
 #: ../../../configure.rst:87
 msgid ""
-"``LIBC_CONF_USE_MEM_BUILTINS``: Use builtins for memory utility functions."
+"``LIBC_CONF_STRING_LENGTH_IMPL``: Selects the implementation for string-"
+"length: 'element', 'word', 'clang_vector', or 'arch_vector'."
 msgstr ""
 
 #: ../../../configure.rst:88
-msgid "**\"threads\" options**"
+msgid ""
+"``LIBC_CONF_USE_MEM_BUILTINS``: Use builtins for memory utility functions."
 msgstr ""
 
 #: ../../../configure.rst:89
+msgid "**\"threads\" options**"
+msgstr ""
+
+#: ../../../configure.rst:90
 msgid ""
 "``LIBC_CONF_THREAD_MODE``: The implementation used for Mutex, acceptable "
 "values are LIBC_THREAD_MODE_PLATFORM, LIBC_THREAD_MODE_SINGLE, and "
 "LIBC_THREAD_MODE_EXTERNAL."
 msgstr ""
 
-#: ../../../configure.rst:90
+#: ../../../configure.rst:91
 msgid "**\"wctype\" options**"
 msgstr ""
 
-#: ../../../configure.rst:91
+#: ../../../configure.rst:92
 msgid ""
 "``LIBC_CONF_WCTYPE_MODE``: The implementation used for wctype, acceptable "
 "values are LIBC_WCTYPE_MODE_ASCII and LIBC_WCTYPE_MODE_UTF8."
