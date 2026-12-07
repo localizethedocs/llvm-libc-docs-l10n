@@ -16,9 +16,9 @@
       "branch" : "main",
       "commit" : 
       {
-        "date" : "2026-11-16 10:16:45 -0800",
-        "hash" : "364e0cb697f1785fe43eb9e900c255135f4654cf",
-        "title" : "[MLIR][PDL] Use scoped map for ConstraintQuestion mapping (#228081)"
+        "date" : "2026-11-30 16:12:26 -0500",
+        "hash" : "b7ce08e5e29d9e54375d4fa7831d3663501ae98e",
+        "title" : "[Mips] Place the li.d constant label after the alignment (#245475)"
       }
     },
     "zh_TW" : 
@@ -26,9 +26,9 @@
       "branch" : "main",
       "commit" : 
       {
-        "date" : "2026-11-16 10:16:45 -0800",
-        "hash" : "364e0cb697f1785fe43eb9e900c255135f4654cf",
-        "title" : "[MLIR][PDL] Use scoped map for ConstraintQuestion mapping (#228081)"
+        "date" : "2026-11-30 16:12:26 -0500",
+        "hash" : "b7ce08e5e29d9e54375d4fa7831d3663501ae98e",
+        "title" : "[Mips] Place the li.d constant label after the alignment (#245475)"
       }
     }
   },
