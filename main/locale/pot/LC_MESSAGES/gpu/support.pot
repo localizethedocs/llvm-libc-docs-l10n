@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libc main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-26 15:42+0000\n"
+"POT-Creation-Date: 2026-12-07 21:54+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -269,10 +269,14 @@ msgid "strtok_r"
 msgstr ""
 
 #: ../../../gpu/support.md:0
+msgid "strverscmp"
+msgstr ""
+
+#: ../../../gpu/support.md:0
 msgid "strxfrm"
 msgstr ""
 
-#: ../../../gpu/support.md:74
+#: ../../../gpu/support.md:75
 msgid "strings.h"
 msgstr ""
 
@@ -292,7 +296,7 @@ msgstr ""
 msgid "rindex"
 msgstr ""
 
-#: ../../../gpu/support.md:86
+#: ../../../gpu/support.md:87
 msgid "stdbit.h"
 msgstr ""
 
@@ -556,7 +560,7 @@ msgstr ""
 msgid "stdc_bit_ceil_ull"
 msgstr ""
 
-#: ../../../gpu/support.md:156
+#: ../../../gpu/support.md:157
 msgid "stdlib.h"
 msgstr ""
 
@@ -660,7 +664,7 @@ msgstr ""
 msgid "rand"
 msgstr ""
 
-#: ../../../gpu/support.md:186
+#: ../../../gpu/support.md:187
 msgid "inttypes.h"
 msgstr ""
 
@@ -680,7 +684,7 @@ msgstr ""
 msgid "strtoumax"
 msgstr ""
 
-#: ../../../gpu/support.md:195
+#: ../../../gpu/support.md:196
 msgid "stdio.h"
 msgstr ""
 
@@ -816,7 +820,7 @@ msgstr ""
 msgid "fread"
 msgstr ""
 
-#: ../../../gpu/support.md:233
+#: ../../../gpu/support.md:234
 msgid "time.h"
 msgstr ""
 
@@ -840,7 +844,7 @@ msgstr ""
 msgid "strftime_l"
 msgstr ""
 
-#: ../../../gpu/support.md:243
+#: ../../../gpu/support.md:244
 msgid "assert.h"
 msgstr ""
 
