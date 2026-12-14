@@ -58,7 +58,7 @@ msgstr ""
 
 #: ../../../platform_support.md:0
 msgid "Baremetal"
-msgstr ""
+msgstr "裸機"
 
 #: ../../../platform_support.md:0
 msgid "AArch64, RISC-V, 32-bit Arm"

@@ -83,7 +83,7 @@ msgstr ""
 
 #: ../../../arch_support.md:0
 msgid "Baremetal"
-msgstr ""
+msgstr "裸機"
 
 #: ../../../arch_support.md:0
 msgid "Hexagon"
@@ -95,7 +95,7 @@ msgstr ""
 
 #: ../../../arch_support.md:0
 msgid "GPU"
-msgstr ""
+msgstr "GPU"
 
 #: ../../../arch_support.md:15
 msgid ""
@@ -124,24 +124,3 @@ msgid ""
 "github.com/llvm/llvm-project/labels/libc) before starting a port that you "
 "plan to upstream."
 msgstr ""
-
-#~ msgid "aarch64"
-#~ msgstr "aarch64"
-
-#~ msgid "amdgpu"
-#~ msgstr "amdgpu"
-
-#~ msgid "arm"
-#~ msgstr "arm"
-
-#~ msgid "nvptx"
-#~ msgstr "nvptx"
-
-#~ msgid "riscv32"
-#~ msgstr "riscv32"
-
-#~ msgid "riscv64"
-#~ msgstr "riscv64"
-
-#~ msgid "x86_64"
-#~ msgstr "x86_64"

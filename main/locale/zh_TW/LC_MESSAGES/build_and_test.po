@@ -146,6 +146,3 @@ msgid ""
 "a container. See {ref}`full_cross_build` for detailed instructions on "
 "configuring CMake to use an emulator."
 msgstr ""
-
-#~ msgid "Unit tests - You can run unittests by the command:"
-#~ msgstr "單元測試—您可以使用以下命令執行單元測試："
