@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libc main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 21:16+0000\n"
+"POT-Creation-Date: 2026-12-21 18:31+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -392,10 +392,25 @@ msgid ""
 msgstr ""
 
 #: ../../../dev/undefined_behavior.md:115
-msgid "Strftime"
+msgid "PThread Mutex Destroy"
 msgstr ""
 
 #: ../../../dev/undefined_behavior.md:117
+msgid ""
+"POSIX.1 Issue 7 (2018) removed the requirement to return `EBUSY` from "
+"`pthread_mutex_destroy`: an implementation may detect a locked mutex, and "
+"the detection is best effort. We return `EBUSY` and leave the mutex "
+"untouched when the futex word shows it held. The check can miss a mutex that "
+"another thread takes right afterwards and can report one that is being "
+"released, so it only catches a mutex that is held when the call starts. A "
+"robust mutex is destroyed regardless, since its owner may have exited."
+msgstr ""
+
+#: ../../../dev/undefined_behavior.md:125
+msgid "Strftime"
+msgstr ""
+
+#: ../../../dev/undefined_behavior.md:127
 msgid ""
 "In the C Standard, it provides a list of modifiers, and the conversions "
 "these are valid on. It also says that a modifier on an unspecified "
@@ -403,7 +418,7 @@ msgid ""
 "modifier isn't there."
 msgstr ""
 
-#: ../../../dev/undefined_behavior.md:122
+#: ../../../dev/undefined_behavior.md:132
 msgid ""
 "If a struct tm with values out of the normal range is passed, the standard "
 "says the result is undefined. For LLVM-libc, the result may be either the "
@@ -417,7 +432,7 @@ msgid ""
 "value will result in \"?\"."
 msgstr ""
 
-#: ../../../dev/undefined_behavior.md:132
+#: ../../../dev/undefined_behavior.md:142
 msgid ""
 "Posix adds padding support to strftime, but says \"the default padding "
 "character is unspecified.\" For LLVM-libc, the default padding character is "
@@ -430,13 +445,13 @@ msgid ""
 "outside of the range -999 to 9999."
 msgstr ""
 
-#: ../../../dev/undefined_behavior.md:141
+#: ../../../dev/undefined_behavior.md:151
 msgid ""
 "The %e conversion is padded with spaces by default, but pads with 0s if the "
 "'0' flag is set."
 msgstr ""
 
-#: ../../../dev/undefined_behavior.md:144
+#: ../../../dev/undefined_behavior.md:154
 msgid ""
 "Posix also adds flags and a minimum field width, but leaves unspecified what "
 "happens for most combinations of these. For LLVM-libc: An unspecified "
@@ -448,11 +463,11 @@ msgid ""
 "component conversions."
 msgstr ""
 
-#: ../../../dev/undefined_behavior.md:152
+#: ../../../dev/undefined_behavior.md:162
 msgid "a64l and l64a"
 msgstr ""
 
-#: ../../../dev/undefined_behavior.md:154
+#: ../../../dev/undefined_behavior.md:164
 msgid ""
 "These functions convert to and from a posix-specified base64 encoding. There "
 "are a few cases left undefined. For a64l, the behavior is undefined if the "
@@ -465,11 +480,11 @@ msgid ""
 "buffer that's overwritten on each call."
 msgstr ""
 
-#: ../../../dev/undefined_behavior.md:164
+#: ../../../dev/undefined_behavior.md:174
 msgid "`inet_aton` and Non-Standard Binary Integers"
 msgstr ""
 
-#: ../../../dev/undefined_behavior.md:166
+#: ../../../dev/undefined_behavior.md:176
 msgid ""
 "The current implementation of the `inet_aton` function utilizes the same "
 "code as `strtol` to parse IPv4 numbers-and-dots notations. This approach may "
@@ -477,44 +492,44 @@ msgid ""
 "by the standard."
 msgstr ""
 
-#: ../../../dev/undefined_behavior.md:171
+#: ../../../dev/undefined_behavior.md:181
 msgid "`tdelete` on Non-existent Key"
 msgstr ""
 
-#: ../../../dev/undefined_behavior.md:173
+#: ../../../dev/undefined_behavior.md:183
 msgid ""
 "The return value of `tdelete` is unspecified if the key is not found in the "
 "tree. For LLVM-libc, `tdelete` returns bit-casted `uintptr_t`'s maximum "
 "value."
 msgstr ""
 
-#: ../../../dev/undefined_behavior.md:176
+#: ../../../dev/undefined_behavior.md:186
 msgid "`twalk/twalk_r/tdestroy` with Null Function Pointer"
 msgstr ""
 
-#: ../../../dev/undefined_behavior.md:178
+#: ../../../dev/undefined_behavior.md:188
 msgid ""
 "The standard requires that `twalk`, `twalk_r`, and `tdestroy` to be used "
 "with a valid function pointer. LLVM-libc's behavior for a null function "
 "pointer is configured via the `LIBC_ADD_NULL_CHECKS` option."
 msgstr ""
 
-#: ../../../dev/undefined_behavior.md:182
+#: ../../../dev/undefined_behavior.md:192
 msgid "Invalid Thread Joining Behavior"
 msgstr ""
 
-#: ../../../dev/undefined_behavior.md:184
+#: ../../../dev/undefined_behavior.md:194
 msgid ""
 "POSIX standard does not demand accurate deadlock detection and leaves "
 "repeated/concurrent joining as undefined behavior. In the following, we "
 "discuss the related behaviors explicitly."
 msgstr ""
 
-#: ../../../dev/undefined_behavior.md:188
+#: ../../../dev/undefined_behavior.md:198
 msgid "Self joining is always rejected with `EDEADLK`."
 msgstr ""
 
-#: ../../../dev/undefined_behavior.md:190
+#: ../../../dev/undefined_behavior.md:200
 msgid ""
 "At least one of the two threads in a mutual joining will detect the deadlock "
 "and return `EDEADLK`. If joining requester gets `EDEADLK`, the joining "
@@ -522,14 +537,31 @@ msgid ""
 "already be waiting if it does not see `EDEADLK`."
 msgstr ""
 
-#: ../../../dev/undefined_behavior.md:195
+#: ../../../dev/undefined_behavior.md:205
 msgid "Cyclic joining with more than two threads is not detected."
 msgstr ""
 
-#: ../../../dev/undefined_behavior.md:197
+#: ../../../dev/undefined_behavior.md:207
 msgid ""
 "Concurrent and repeated joinings on the same thread are faulty behaviors, "
 "because target thread's TLS may already be torn down. `EINVAL` may be "
 "returned if multiple joinings occur on the same thread but it is not "
 "guaranteed to observe."
+msgstr ""
+
+#: ../../../dev/undefined_behavior.md:211
+msgid "`prctl` with Fewer Optional Arguments than It Reads"
+msgstr ""
+
+#: ../../../dev/undefined_behavior.md:213
+msgid ""
+"The Linux `prctl` function is declared variadic, and many options use fewer "
+"than four optional arguments. Reading a variadic argument that the caller "
+"did not pass is undefined behavior. LLVM's libc always reads four `unsigned "
+"long` arguments and passes them to the syscall, matching glibc and musl. "
+"This avoids a per-option argument table that would need to track the kernel, "
+"including options added later. Arguments the caller did not pass reach the "
+"kernel with arbitrary values. Many options reject nonzero unused arguments "
+"with `EINVAL` (for example, `PR_GET_NO_NEW_PRIVS`),  so callers should pass "
+"explicit zeros."
 msgstr ""
